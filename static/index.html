@@ -6,282 +6,88 @@
 <title>民法典智能问答 · 法条可溯源</title>
 <style>
   :root{
-    /* 律所权威风：深海军蓝 + 暗金 */
-    --navy-0:#081426;
-    --navy-1:#0d1d33;
-    --navy-2:#122744;
-    --navy-3:#1a3355;
-    --line:#22405f;
-    --line-soft:#1a3049;
-    --gold:#c9a227;
-    --gold-soft:#e0c15a;
-    --gold-dim:rgba(201,162,39,.14);
-    --text:#eaf1fa;
-    --text-dim:#a9bcd4;
-    --text-muted:#7690ad;
-    --blue:#5aa9f0;
-    --ok:#48c69a;
+    --bg:#0e1726; --panel:#152238; --panel-2:#1b2b45; --line:#24374f;
+    --text:#e8eef7; --muted:#8fa3bd; --accent:#4c9aff; --accent-2:#2a6fd6;
+    --ok:#3ecf8e; --warn:#ffb84d;
   }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
+  *{box-sizing:border-box}
   body{
-    margin:0;
-    color:var(--text);
-    font-family:"Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    /* 深蓝底 + 双径向微光 */
-    background:
-      radial-gradient(1100px 520px at 15% -8%, rgba(90,169,240,.13) 0%, transparent 60%),
-      radial-gradient(900px 480px at 92% 108%, rgba(201,162,39,.10) 0%, transparent 62%),
-      linear-gradient(180deg, var(--navy-1) 0%, var(--navy-0) 55%, #060f1c 100%);
-    background-attachment:fixed;
-  }
-  /* 细纹理，去掉廉价感 */
-  body::before{
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-    background-image:
-      linear-gradient(rgba(255,255,255,.016) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.016) 1px, transparent 1px);
-    background-size:46px 46px;
-    mask-image:radial-gradient(1000px 700px at 50% 0%, #000 0%, transparent 78%);
+    margin:0; background:radial-gradient(1200px 600px at 20% -10%, #1b3357 0%, var(--bg) 55%);
+    color:var(--text); font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    min-height:100vh; display:flex; flex-direction:column;
   }
   header{
-    position:sticky; top:0; z-index:20;
-    padding:20px 24px 16px;
-    text-align:center;
-    background:linear-gradient(180deg, rgba(8,20,38,.94), rgba(8,20,38,.78));
-    backdrop-filter:blur(14px) saturate(140%);
-    border-bottom:1px solid var(--line-soft);
-    box-shadow:0 1px 0 rgba(201,162,39,.10), 0 10px 30px rgba(0,0,0,.35);
+    padding:22px 24px 14px; text-align:center; border-bottom:1px solid var(--line);
+    background:rgba(14,23,38,.75); backdrop-filter:blur(8px); position:sticky; top:0; z-index:10;
   }
-  .brand{display:flex; align-items:center; justify-content:center; gap:11px}
-  .seal{
-    width:34px; height:34px; flex:0 0 34px; border-radius:9px;
-    display:grid; place-items:center;
-    background:linear-gradient(150deg, #17304f, #0d1d33);
-    border:1px solid rgba(201,162,39,.42);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 3px 12px rgba(0,0,0,.4);
-  }
-  .seal svg{width:18px; height:18px; stroke:var(--gold-soft); fill:none; stroke-width:1.6}
-  header h1{
-    margin:0; font-size:19px; font-weight:650; letter-spacing:.6px;
-    background:linear-gradient(180deg,#fff,#cfe0f2);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  header p{margin:7px 0 0; color:var(--text-muted); font-size:12.5px; letter-spacing:.3px}
+  header h1{margin:0; font-size:20px; letter-spacing:.5px}
+  header p{margin:6px 0 0; color:var(--muted); font-size:13px}
   .badge{
-    display:inline-flex; align-items:center; gap:6px;
-    margin-top:11px; padding:5px 13px; border-radius:999px;
-    background:rgba(72,198,154,.09); color:var(--ok);
-    font-size:11.5px; letter-spacing:.3px;
-    border:1px solid rgba(72,198,154,.26);
+    display:inline-block; margin-top:8px; padding:3px 10px; border-radius:999px;
+    background:rgba(62,207,142,.12); color:var(--ok); font-size:12px; border:1px solid rgba(62,207,142,.3);
   }
-  .badge .dotlive{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
-  .badge.off{background:rgba(201,162,39,.09); color:var(--gold-soft); border-color:rgba(201,162,39,.28)}
-  .badge.off .dotlive{background:var(--gold-soft); box-shadow:0 0 8px var(--gold-soft)}
-
-  main{flex:1; width:100%; max-width:900px; margin:0 auto; padding:22px 16px 150px; position:relative; z-index:1}
-
-  .examples{display:flex; flex-wrap:wrap; gap:9px; margin-bottom:22px; justify-content:center}
+  main{flex:1; width:100%; max-width:880px; margin:0 auto; padding:20px 16px 140px}
+  .examples{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px}
   .examples button{
-    background:linear-gradient(180deg, rgba(26,51,85,.72), rgba(18,39,68,.72));
-    color:var(--text-dim);
-    border:1px solid var(--line);
-    border-radius:11px; padding:9px 15px; font-size:13px;
-    cursor:pointer; font-family:inherit;
-    transition:border-color .2s, color .2s, transform .12s, box-shadow .2s;
-    box-shadow:0 2px 10px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.04);
+    background:var(--panel); color:var(--text); border:1px solid var(--line);
+    border-radius:999px; padding:8px 14px; font-size:13px; cursor:pointer; transition:.18s;
   }
-  .examples button:hover{
-    border-color:rgba(201,162,39,.55); color:var(--gold-soft);
-    box-shadow:0 4px 16px rgba(0,0,0,.3), 0 0 0 3px rgba(201,162,39,.06);
-  }
-  .examples button:active{transform:translateY(1px)}
-
-  .turn{margin-bottom:24px}
+  .examples button:hover{border-color:var(--accent); color:var(--accent)}
+  .turn{margin-bottom:20px}
   .q{display:flex; justify-content:flex-end}
   .q div{
-    background:linear-gradient(135deg,#1f4f8a,#2a6db8);
-    color:#fff; padding:12px 17px;
-    border-radius:16px 16px 5px 16px; max-width:80%;
-    font-size:14.5px; line-height:1.62;
-    box-shadow:0 6px 20px rgba(31,79,138,.35), inset 0 1px 0 rgba(255,255,255,.12);
+    background:linear-gradient(135deg,var(--accent-2),var(--accent));
+    color:#fff; padding:11px 15px; border-radius:16px 16px 4px 16px; max-width:78%;
+    font-size:14.5px; line-height:1.6; box-shadow:0 4px 16px rgba(42,111,214,.25);
   }
-
   .a{
-    position:relative;
-    background:linear-gradient(180deg, rgba(18,39,68,.92), rgba(13,29,51,.92));
-    border:1px solid var(--line);
-    border-radius:5px 16px 16px 16px;
-    padding:20px 22px;
-    margin-top:12px;
-    font-size:14.5px; line-height:1.85;
-    box-shadow:0 10px 34px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.045);
-    backdrop-filter:blur(6px);
+    background:var(--panel); border:1px solid var(--line); border-radius:16px 16px 16px 4px;
+    padding:16px 18px; margin-top:10px; font-size:14.5px; line-height:1.8;
   }
-  .a::before{
-    content:""; position:absolute; left:0; top:16px; bottom:16px; width:2px;
-    border-radius:2px;
-    background:linear-gradient(180deg, var(--gold), rgba(201,162,39,0));
-  }
-  .a h4{
-    margin:0 0 13px; font-size:12px; letter-spacing:2.4px; font-weight:600;
-    color:var(--gold-soft); text-transform:uppercase;
-    display:flex; align-items:center; gap:8px;
-  }
-  .a h4::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(201,162,39,.35), transparent)}
-  .a p{margin:0 0 12px; color:var(--text)}
-  .a p strong{color:var(--gold-soft); font-weight:650}
-  .a p strong.cite{
-    color:#f0d98a;
-    background:rgba(201,162,39,.12);
-    border:1px solid rgba(201,162,39,.28);
-    border-radius:5px;
-    padding:0 5px;
-    font-weight:600;
-    white-space:nowrap;
-  }
+  .a h4{margin:0 0 10px; font-size:14px; color:var(--accent); font-weight:600}
+  .a p{margin:0 0 10px}
   .a .tip{
-    margin-top:15px; padding:11px 14px;
-    border-left:2px solid var(--gold);
-    background:var(--gold-dim);
-    color:#d9cfa8; font-size:12.5px; line-height:1.65;
-    border-radius:0 8px 8px 0;
+    margin-top:12px; padding:10px 12px; border-left:3px solid var(--warn);
+    background:rgba(255,184,77,.08); color:#e8d5b0; font-size:12.5px; border-radius:0 8px 8px 0;
   }
-
-  /* ===== 法条卡片 ===== */
-  .sources{margin-top:18px}
-  .sources .label{
-    display:flex; align-items:center; gap:8px;
-    font-size:11.5px; letter-spacing:1.6px; color:var(--text-muted);
-    margin-bottom:11px; text-transform:uppercase;
-  }
-  .sources .label::before{
-    content:""; width:5px; height:5px; background:var(--gold);
-    border-radius:1px; transform:rotate(45deg);
-  }
+  .sources{margin-top:14px; border-top:1px dashed var(--line); padding-top:12px}
+  .sources .label{font-size:12px; color:var(--muted); margin-bottom:8px}
   .src{
-    position:relative;
-    background:linear-gradient(180deg, rgba(26,51,85,.58), rgba(18,39,68,.58));
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:13px 15px 13px 48px;
-    margin-bottom:9px;
-    font-size:13px; line-height:1.75;
-    color:var(--text-dim);
-    cursor:pointer;
-    transition:border-color .2s, box-shadow .2s, transform .12s;
-    box-shadow:0 2px 10px rgba(0,0,0,.2);
+    background:var(--panel-2); border:1px solid var(--line); border-radius:10px;
+    padding:10px 12px; margin-bottom:8px; font-size:13px; line-height:1.7; cursor:pointer;
   }
-  .src:hover{
-    border-color:rgba(201,162,39,.5);
-    box-shadow:0 6px 22px rgba(0,0,0,.3), 0 0 0 3px rgba(201,162,39,.05);
-  }
-  .src:active{transform:translateY(1px)}
-  /* 左侧法条图标 */
-  .src::before{
-    content:"";
-    position:absolute; left:14px; top:13px;
-    width:20px; height:20px;
-    border-radius:6px;
-    background:
-      linear-gradient(180deg, rgba(201,162,39,.20), rgba(201,162,39,.06))
-      padding-box;
-    border:1px solid rgba(201,162,39,.38);
-    /* 用内联 SVG 画一个小天平/书本符号 */
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e0c15a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v18'/><path d='M5 7h14'/><path d='M8 7l-3 7h6z'/><path d='M16 7l-3 7h6z'/><path d='M8 21h8'/></svg>");
-    background-size:13px 13px;
-    background-repeat:no-repeat;
-    background-position:center;
-  }
-  .src .num{
-    display:inline-block; color:var(--gold-soft); font-weight:650;
-    margin-right:9px; font-size:13.5px; letter-spacing:.3px;
-  }
-  .src .body{
-    display:block; margin-top:7px; color:var(--text-dim);
-    max-height:3.5em; overflow:hidden;
-    transition:max-height .28s ease;
-  }
-  .src.open .body{max-height:1200px}
-  .src .chev{
-    position:absolute; right:13px; top:14px; width:12px; height:12px;
-    border-right:1.6px solid var(--text-muted); border-bottom:1.6px solid var(--text-muted);
-    transform:rotate(45deg); transition:transform .22s, border-color .2s;
-  }
-  .src.open .chev{transform:rotate(-135deg); border-color:var(--gold-soft)}
-
-  .loading{color:var(--text-muted); font-size:13px; padding:10px 0; display:flex; align-items:center; gap:2px}
+  .src:hover{border-color:var(--accent)}
+  .src .num{color:var(--accent); font-weight:600; margin-right:8px}
+  .loading{color:var(--muted); font-size:13px; padding:8px 0}
   .dot{animation:blink 1.2s infinite}
   .dot:nth-child(2){animation-delay:.2s}
   .dot:nth-child(3){animation-delay:.4s}
   @keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
-
   footer{
-    position:fixed; bottom:0; left:0; right:0; z-index:30;
-    background:linear-gradient(180deg, rgba(8,20,38,.82), rgba(6,15,28,.96));
-    border-top:1px solid var(--line-soft);
-    padding:13px 16px 11px;
-    backdrop-filter:blur(16px) saturate(140%);
-    box-shadow:0 -10px 34px rgba(0,0,0,.42);
+    position:fixed; bottom:0; left:0; right:0; background:rgba(14,23,38,.94);
+    border-top:1px solid var(--line); padding:12px 16px; backdrop-filter:blur(10px);
   }
-  .inputbar{max-width:900px; margin:0 auto; display:flex; gap:11px; align-items:stretch}
-  .field{
-    flex:1; position:relative;
-    border-radius:15px;
-    background:linear-gradient(180deg, rgba(18,39,68,.95), rgba(13,29,51,.95));
-    border:1px solid var(--line);
-    box-shadow:0 4px 18px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.05);
-    transition:border-color .2s, box-shadow .2s;
-  }
-  .field:focus-within{
-    border-color:rgba(201,162,39,.55);
-    box-shadow:0 6px 24px rgba(0,0,0,.4), 0 0 0 3px rgba(201,162,39,.08), inset 0 1px 0 rgba(255,255,255,.06);
-  }
+  .inputbar{max-width:880px; margin:0 auto; display:flex; gap:10px}
   textarea{
-    width:100%; resize:none; height:50px; padding:15px 17px;
-    border:none; background:transparent; color:var(--text);
-    font-size:14.5px; font-family:inherit; outline:none; line-height:1.35;
+    flex:1; resize:none; height:48px; padding:14px 16px; border-radius:14px;
+    background:var(--panel); border:1px solid var(--line); color:var(--text);
+    font-size:14.5px; font-family:inherit; outline:none; line-height:1.3;
   }
-  textarea::placeholder{color:var(--text-muted)}
+  textarea:focus{border-color:var(--accent)}
   #send{
-    min-width:96px; border:none; border-radius:15px; cursor:pointer;
-    font-size:14.5px; font-weight:650; font-family:inherit; letter-spacing:.5px;
-    color:#10192a;
-    background:linear-gradient(180deg, var(--gold-soft), var(--gold));
-    box-shadow:0 5px 18px rgba(201,162,39,.26), inset 0 1px 0 rgba(255,255,255,.4);
-    transition:filter .18s, transform .12s, box-shadow .18s;
+    width:92px; border:none; border-radius:14px; cursor:pointer; font-size:14.5px; font-weight:600;
+    background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:#fff; transition:.18s;
   }
-  #send:hover:not(:disabled){filter:brightness(1.07); box-shadow:0 7px 24px rgba(201,162,39,.34)}
-  #send:active:not(:disabled){transform:translateY(1px)}
-  #send:disabled{opacity:.42; cursor:not-allowed; box-shadow:none}
-  .disclaimer{
-    text-align:center; font-size:11.5px; color:var(--text-muted);
-    margin-top:9px; letter-spacing:.25px;
-  }
-  @media (max-width:560px){
-    header{padding:16px 16px 13px}
-    header h1{font-size:17px}
-    main{padding:16px 12px 150px}
-    .a{padding:17px 16px}
-    .q div{max-width:88%}
-    #send{min-width:72px; font-size:14px}
-    .examples button{padding:8px 12px; font-size:12.5px}
-  }
+  #send:disabled{opacity:.5; cursor:not-allowed}
+  #send:hover:not(:disabled){filter:brightness(1.1)}
+  .disclaimer{text-align:center; font-size:11.5px; color:var(--muted); margin-top:8px}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <span class="seal" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M8 7l-3 7h6z"/><path d="M16 7l-3 7h6z"/><path d="M8 21h8"/></svg>
-    </span>
-    <h1>民法典智能问答</h1>
-  </div>
-  <p>每条结论均可回溯至法律条文原文 · 数据源：国家法律法规数据库</p>
-  <span class="badge" id="badge"><span class="dotlive"></span>正在连接…</span>
+  <h1>民法典智能问答</h1>
+  <p>每条结论都能点回法条原文 · 数据源：国家法律法规数据库</p>
+  <span class="badge" id="badge">正在连接…</span>
 </header>
 
 <main>
@@ -296,12 +102,10 @@
 
 <footer>
   <div class="inputbar">
-    <div class="field">
-      <textarea id="q" placeholder="请描述您遇到的具体情况…（Ctrl + Enter 发送）"></textarea>
-    </div>
-    <button id="send">咨询</button>
+    <textarea id="q" placeholder="说说你遇到的事，越具体越好…（Ctrl + Enter 发送）"></textarea>
+    <button id="send">提问</button>
   </div>
-  <div class="disclaimer">本工具提供法律知识科普，不构成正式法律意见；具体纠纷请咨询执业律师。</div>
+  <div class="disclaimer">本工具用于法律知识科普，不构成正式法律意见；具体纠纷请咨询执业律师。</div>
 </footer>
 
 <script>
@@ -315,13 +119,10 @@ let busy = false;
   try{
     const r = await fetch('/api/health');
     const d = await r.json();
-    badge.innerHTML = `<span class="dotlive"></span>` + (d.llm_configured
-      ? `系统就绪 · 收录 ${d.articles} 条法条 · 智能分析已接入`
-      : `系统就绪 · 收录 ${d.articles} 条法条 · 条文检索模式`);
-  }catch(e){
-    badge.className = 'badge off';
-    badge.innerHTML = `<span class="dotlive"></span>服务暂未连接`;
-  }
+    badge.textContent = d.llm_configured
+      ? `已就绪 · 收录 ${d.articles} 条法条 · 模型已接入`
+      : `已就绪 · 收录 ${d.articles} 条法条 · 纯检索模式`;
+  }catch(e){ badge.textContent = '服务未连接'; }
 })();
 
 document.getElementById('examples').addEventListener('click', e=>{
@@ -337,43 +138,22 @@ function esc(s){
   return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 }
 
-/* 先转义，再处理轻量 Markdown 与条文徽标 */
-function fmt(text){
-  let s = esc(text);
-  // **加粗** -> <strong>
-  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  // 【第X条】-> 金色强调
-  s = s.replace(/【(第[一二三四五六七八九十百零〇]+条)】/g, '<strong class="cite">【$1】</strong>');
-  return s;
-}
-
 function renderSources(list){
   if(!list || !list.length) return '';
-  const items = list.map((a, i) =>
-    `<div class="src" data-i="${i}">
-       <span class="num">${esc(a.num_cn)}</span>
-       <span class="chev"></span>
-       <span class="body">${esc(a.text).replace(/\n/g,'<br>')}</span>
-     </div>`
+  const items = list.map(a =>
+    `<div class="src" data-num="${a.num}"><span class="num">${esc(a.num_cn)}</span>${esc(a.text).replace(/\n/g,'<br>')}</div>`
   ).join('');
-  return `<div class="sources"><div class="label">引用法条 · 点击展开原文</div>${items}</div>`;
+  return `<div class="sources"><div class="label">依据条文（点击可展开/收起）</div>${items}</div>`;
 }
 
 function renderAnswer(d){
-  let html = `<div class="a"><h4>分析意见</h4>`;
-  html += String(d.answer).split('\n').filter(Boolean)
-            .map(p=>`<p>${fmt(p)}</p>`).join('');
+  let html = `<div class="a"><h4>回答</h4>`;
+  html += String(d.answer).split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
   if(d.note) html += `<div class="tip">说明：${esc(d.note)}</div>`;
   html += renderSources(d.sources);
   html += `</div>`;
   return html;
 }
-
-/* 卡片展开收起 */
-chat.addEventListener('click', e=>{
-  const card = e.target.closest('.src');
-  if(card) card.classList.toggle('open');
-});
 
 async function ask(){
   const q = input.value.trim();
@@ -383,7 +163,7 @@ async function ask(){
   const turn = document.createElement('div');
   turn.className = 'turn';
   turn.innerHTML = `<div class="q"><div>${esc(q)}</div></div>
-    <div class="a loading">正在检索法律条文<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></div>`;
+    <div class="a loading">检索法条中<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></div>`;
   chat.appendChild(turn);
   window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
 
@@ -397,7 +177,7 @@ async function ask(){
     turn.querySelector('.loading').outerHTML = renderAnswer(d);
   }catch(err){
     turn.querySelector('.loading').outerHTML =
-      `<div class="a"><h4>请求异常</h4><p>请稍后重试：${esc(err.message)}</p></div>`;
+      `<div class="a"><h4>出错了</h4><p>请求失败：${esc(err.message)}</p></div>`;
   }finally{
     busy = false; send.disabled = false; input.focus();
     window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
