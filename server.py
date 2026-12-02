@@ -183,7 +183,16 @@ class Handler(BaseHTTPRequestHandler):
             target = STATIC / "index.html"
         if target.is_file():
             ext = target.suffix.lower()
-            return self._send(200, target.read_bytes(), MIME.get(ext, "application/octet-stream"))
+            data = target.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", MIME.get(ext, "application/octet-stream"))
+            self.send_header("Content-Length", str(len(data)))
+            # 禁止缓存，保证改了前端立刻生效
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(data)
+            return
         return self._send(404, {"error": "not found"})
 
     def do_POST(self):
