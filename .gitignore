@@ -1,0 +1,7 @@
+# 密钥只放在平台的环境变量里，这个文件必须提交，.env 必须忽略
+.env
+.env.*
+*.log
+__pycache__/
+*.pyc
+.DS_Store
